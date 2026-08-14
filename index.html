@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>El Diario Anónimo</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="contenedor">
+
+
+    <!-- ================================= -->
+    <!-- INSTRUCCIONES -->
+    <!-- SOLO APARECEN EL DÍA 1 -->
+    <!-- ================================= -->
+
+    <div class="tarjeta" id="instrucciones" style="display: none;">
+
+        <div class="icono">📖</div>
+
+        <h1>¿Cómo se juega?</h1>
+
+        <p class="subtitulo">
+            Antes de comenzar, leé las instrucciones.
+        </p>
+
+        <div class="instruccionesTexto">
+
+            <p>
+                📅 <strong>1.</strong>
+                Entrá al diario cada día para desbloquear
+                una nueva página.
+            </p>
+
+            <p>
+                🔎 <strong>2.</strong>
+                Leé atentamente el mensaje y la pista
+                de cada día.
+            </p>
+
+            <p>
+                🧠 <strong>3.</strong>
+                Intentá descubrir quién está detrás
+                del diario.
+            </p>
+
+            <p>
+                🤫 <strong>4.</strong>
+                No le cuentes las pistas a nadie.
+            </p>
+
+            <p>
+                ⏳ <strong>5.</strong>
+                Algunas partes estarán bloqueadas
+                hasta determinada fecha.
+            </p>
+
+            <p>
+                🎉 <strong>6.</strong>
+                Llegá hasta el final para descubrir
+                la identidad.
+            </p>
+
+        </div>
+
+        <p class="subtitulo">
+            ¿Listo para comenzar el misterio?
+        </p>
+
+        <button id="entendido">
+            🔓 Entendido, quiero jugar
+        </button>
+
+    </div>
+
+
+
+    <!-- ================================= -->
+    <!-- PANTALLA INICIAL -->
+    <!-- ================================= -->
+
+    <div class="tarjeta" id="inicio">
+
+        <div class="icono">🔐</div>
+
+        <h1>El Diario Anónimo</h1>
+
+        <p class="subtitulo">
+            Un pequeño misterio está por comenzar...
+        </p>
+
+        <p>
+            Alguien que conocés tiene algo que contarte.
+            Pero primero vas a tener que descubrir quién es.
+        </p>
+
+
+        <!-- CUENTA REGRESIVA -->
+
+        <div id="cuentaRegresiva">
+
+            🔒 El diario está cerrado
+
+            <br>
+
+            <span id="diasFaltantes"></span>
+
+        </div>
+
+
+        <button id="comenzar">
+            Comenzar
+        </button>
+
+    </div>
+
+
+
+    <!-- ================================= -->
+    <!-- PANTALLA DE ACCESO -->
+    <!-- ================================= -->
+
+    <div class="tarjeta" id="acceso" style="display: none;">
+
+        <div class="icono">🔓</div>
+
+        <h2>ACCESO CONCEDIDO</h2>
+
+        <p>
+            Conectando con el diario...
+        </p>
+
+        <div class="barraCarga">
+
+            <div id="progreso"></div>
+
+        </div>
+
+        <p id="porcentaje">
+            0%
+        </p>
+
+    </div>
+
+
+
+    <!-- ================================= -->
+    <!-- PANTALLA DEL DIARIO -->
+    <!-- ================================= -->
+
+    <div class="tarjeta" id="dia1" style="display: none;">
+
+        <h2 id="tituloDia"></h2>
+
+        <div id="contenidoDia"></div>
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =====================================
+   ELEMENTOS
+===================================== */
+
+const instrucciones =
+    document.getElementById("instrucciones");
+
+const entendido =
+    document.getElementById("entendido");
+
+const boton =
+    document.getElementById("comenzar");
+
+const inicio =
+    document.getElementById("inicio");
+
+const acceso =
+    document.getElementById("acceso");
+
+const dia1 =
+    document.getElementById("dia1");
+
+
+
+/* =====================================
+   FECHAS
+===================================== */
+
+const inicioParte1 =
+    new Date(2026, 7, 24);
+
+const inicioParte2 =
+    new Date(2026, 8, 5);
+
+const finJuego =
+    new Date(2026, 8, 10);
+
+const hoy =
+    new Date();
+
+
+inicioParte1.setHours(0, 0, 0, 0);
+inicioParte2.setHours(0, 0, 0, 0);
+finJuego.setHours(0, 0, 0, 0);
+hoy.setHours(0, 0, 0, 0);
+
+
+
+/* =====================================
+   CALCULAR PARTE Y DÍA
+===================================== */
+
+let parteActual = 0;
+let diaActual = 0;
+
+
+/* PARTE 1 */
+
+if (
+    hoy >= inicioParte1 &&
+    hoy < inicioParte2
+) {
+
+    const diferencia =
+        hoy - inicioParte1;
+
+    diaActual =
+        Math.floor(
+            diferencia /
+            (1000 * 60 * 60 * 24)
+        ) + 1;
+
+    if (diaActual <= 10) {
+
+        parteActual = 1;
+
+    }
+
+}
+
+
+/* PARTE 2 */
+
+if (
+    hoy >= inicioParte2 &&
+    hoy < finJuego
+) {
+
+    const diferencia =
+        hoy - inicioParte2;
+
+    diaActual =
+        Math.floor(
+            diferencia /
+            (1000 * 60 * 60 * 24)
+        ) + 1;
+
+    if (diaActual <= 5) {
+
+        parteActual = 2;
+
+    }
+
+}
+
+
+
+/* =====================================
+   MOSTRAR INSTRUCCIONES
+   SOLO EL DÍA 1 DE LA PARTE 1
+===================================== */
+
+if (
+    parteActual === 1 &&
+    diaActual === 1
+) {
+
+    instrucciones.style.display =
+        "block";
+
+    inicio.style.display =
+        "none";
+
+}
+
+
+
+/* =====================================
+   BOTÓN "ENTENDIDO"
+===================================== */
+
+entendido.addEventListener(
+    "click",
+    function() {
+
+        instrucciones.style.display =
+            "none";
+
+        inicio.style.display =
+            "block";
+
+    }
+);
+
+
+
+/* =====================================
+   CUENTA REGRESIVA
+===================================== */
+
+const cuentaRegresiva =
+    document.getElementById(
+        "cuentaRegresiva"
+    );
+
+const diasFaltantes =
+    document.getElementById(
+        "diasFaltantes"
+    );
+
+
+/* Antes del 24 */
+
+if (hoy < inicioParte1) {
+
+    const tiempoFaltante =
+        inicioParte1 - hoy;
+
+    const dias =
+        Math.ceil(
+            tiempoFaltante /
+            (1000 * 60 * 60 * 24)
+        );
+
+    diasFaltantes.textContent =
+        "Faltan " +
+        dias +
+        " días para comenzar.";
+
+}
+
+
+/* 3 y 4 de septiembre */
+
+else if (
+    hoy >= new Date(2026, 8, 3) &&
+    hoy < inicioParte2
+) {
+
+    cuentaRegresiva.innerHTML = `
+
+        🔒 La Parte 1 terminó.
+
+        <br><br>
+
+        🔐 La Parte 2 se desbloquea
+        el 5 de septiembre.
+
+    `;
+
+}
+
+
+/* Juego terminado */
+
+else if (hoy >= finJuego) {
+
+    cuentaRegresiva.innerHTML = `
+
+        🎉 El Diario Anónimo ha terminado.
+
+        <br><br>
+
+        Gracias por jugar.
+
+    `;
+
+}
+
+
+
+/* =====================================
+   EFECTO DE ESCRITURA
+===================================== */
+
+function escribirTexto(
+    elemento,
+    texto,
+    velocidad,
+    terminado
+) {
+
+    let posicion = 0;
+
+    const intervalo =
+        setInterval(function() {
+
+            elemento.textContent +=
+                texto.charAt(posicion);
+
+            posicion++;
+
+
+            if (
+                posicion >= texto.length
+            ) {
+
+                clearInterval(intervalo);
+
+                if (terminado) {
+
+                    terminado();
+
+                }
+
+            }
+
+        }, velocidad);
+
+}
+
+
+
+/* =====================================
+   MOSTRAR DÍA
+===================================== */
+
+function mostrarDia(
+    texto1,
+    texto2,
+    pista
+) {
+
+    const contenido =
+        document.getElementById(
+            "contenidoDia"
+        );
+
+    contenido.innerHTML = "";
+
+
+    const parrafo1 =
+        document.createElement("p");
+
+    const parrafo2 =
+        document.createElement("p");
+
+    const cajaPista =
+        document.createElement("div");
+
+
+    cajaPista.className =
+        "pista";
+
+
+    contenido.appendChild(
+        parrafo1
+    );
+
+    contenido.appendChild(
+        parrafo2
+    );
+
+    contenido.appendChild(
+        cajaPista
+    );
+
+
+    escribirTexto(
+        parrafo1,
+        texto1,
+        35,
+        function() {
+
+            escribirTexto(
+                parrafo2,
+                texto2,
+                35,
+                function() {
+
+                    escribirTexto(
+                        cajaPista,
+                        "🔎 PISTA\n\n" + pista,
+                        30
+                    );
+
+                }
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =====================================
+   BOTÓN COMENZAR
+===================================== */
+
+boton.addEventListener(
+    "click",
+    function() {
+
+
+        /* =============================
+           ANTES DEL 24
+        ============================= */
+
+        if (hoy < inicioParte1) {
+
+            alert(
+                "🔒 El diario todavía está cerrado.\n\n" +
+                "La historia comienza el 24 de agosto."
+            );
+
+            return;
+
+        }
+
+
+        /* =============================
+           3 Y 4 DE SEPTIEMBRE
+        ============================= */
+
+        if (
+            hoy >= new Date(2026, 8, 3) &&
+            hoy < inicioParte2
+        ) {
+
+            alert(
+                "🔒 La Parte 1 ya terminó.\n\n" +
+                "La Parte 2 se desbloquea el 5 de septiembre."
+            );
+
+            return;
+
+        }
+
+
+        /* =============================
+           JUEGO TERMINADO
+        ============================= */
+
+        if (hoy >= finJuego) {
+
+            alert(
+                "🎉 ¡Completaste El Diario Anónimo!"
+            );
+
+            return;
+
+        }
+
+
+        /* =============================
+           SONIDO
+        ============================= */
+
+        const audio =
+            new AudioContext();
+
+        const oscilador =
+            audio.createOscillator();
+
+        const volumen =
+            audio.createGain();
+
+
+        oscilador.type =
+            "sine";
+
+
+        oscilador.frequency.setValueAtTime(
+            520,
+            audio.currentTime
+        );
+
+
+        oscilador.frequency.exponentialRampToValueAtTime(
+            850,
+            audio.currentTime + 0.5
+        );
+
+
+        volumen.gain.setValueAtTime(
+            0.12,
+            audio.currentTime
+        );
+
+
+        volumen.gain.exponentialRampToValueAtTime(
+            0.001,
+            audio.currentTime + 0.8
+        );
+
+
+        oscilador.connect(
+            volumen
+        );
+
+
+        volumen.connect(
+            audio.destination
+        );
+
+
+        oscilador.start();
+
+
+        oscilador.stop(
+            audio.currentTime + 0.8
+        );
+
+
+
+        /* =============================
+           MOSTRAR ACCESO
+        ============================= */
+
+        inicio.style.display =
+            "none";
+
+        acceso.style.display =
+            "block";
+
+
+
+        /* =============================
+           BARRA DE CARGA
+        ============================= */
+
+        let progresoActual = 0;
+
+
+        const carga =
+            setInterval(function() {
+
+                progresoActual++;
+
+
+                document.getElementById(
+                    "progreso"
+                ).style.width =
+                    progresoActual + "%";
+
+
+                document.getElementById(
+                    "porcentaje"
+                ).textContent =
+                    progresoActual + "%";
+
+
+                if (
+                    progresoActual >= 100
+                ) {
+
+                    clearInterval(carga);
+
+
+                    setTimeout(
+                        function() {
+
+                            acceso.style.display =
+                                "none";
+
+                            dia1.style.display =
+                                "block";
+
+
+                            const titulo =
+                                document.getElementById(
+                                    "tituloDia"
+                                );
+
+
+
+                            /* =================================
+                               PARTE 1
+                            ================================= */
+
+                            if (
+                                parteActual === 1
+                            ) {
+
+                                titulo.textContent =
+                                    "PARTE 1 · Día " +
+                                    diaActual +
+                                    " 🔓";
+
+
+                                if (
+                                    diaActual === 1
+                                ) {
+
+                                    mostrarDia(
+                                        "Hoy comienza todo...",
+                                        "Alguien dejó una primera pista para vos.",
+                                        "Todo comenzó donde menos lo esperabas..."
+                                    );
+
+                                }
+
+
+                                else if (
+                                    diaActual === 2
+                                ) {
+
+                                    mostrarDia(
+                                        "Volviste al diario.",
+                                        "Parece que alguien quiere que sigas buscando...",
+                                        "La respuesta está más cerca de lo que pensás."
+                                    );
+
+                                }
+
+
+                                else if (
+                                    diaActual === 3
+                                ) {
+
+                                    mostrarDia(
+                                        "Algo está empezando a encajar...",
+                                        "La tercera pista parece estar relacionada con las anteriores.",
+                                        "A veces, mirar atrás es la única forma de avanzar."
+                                    );
+
+                                }
+
+
+                                else if (
+                                    diaActual === 4
+                                ) {
+
+                                    mostrarDia(
+                                        "Encontraste otra página del diario.",
+                                        "Esta vez hay algo diferente...",
+                                        "No todo es lo que parece."
+                                    );
+
+                                }
+
+
+                                else if (
+                                    diaActual === 5
+                                ) {
+
+                                    mostrarDia(
+                                        "Quinto día.",
+                                        "El misterio está empezando a tomar forma.",
+                                        "La próxima pista podría cambiarlo todo."
+                                    );
+
+                                }
+
+
+                                else if (
+                                    diaActual === 6
+                                ) {
+
+                                    mostrarDia(
+                                        "Sexto día.",
+                                        "Encontraste algo que no estaba en las páginas anteriores.",
+                                        "Hay secretos que solo aparecen cuando dejás de buscarlos."
+                                    );
+
+                                }
+
+
+                                else if (
+                                    diaActual === 7
+                                ) {
+
+                                    mostrarDia(
+                                        "Séptimo día.",
+                                        "La historia empieza a tomar un rumbo inesperado.",
+                                        "Alguien estuvo siguiendo tus pasos desde el principio."
+                                    );
+
+                                }
+
+
+                                else if (
+                                    diaActual === 8
+                                ) {
+
+                                    mostrarDia(
+                                        "Octavo día.",
+                                        "Una nueva página tiene algo escrito en el margen.",
+                                        "Si querés encontrar la respuesta, seguí las señales."
+                                    );
+
+                                }
+
+
+                                else if (
+                                    diaActual === 9
+                                ) {
+
+                                    mostrarDia(
+                                        "Noveno día.",
+                                        "Ya estás muy cerca de descubrir quién está detrás del diario.",
+                                        "La última pieza del misterio está escondida frente a tus ojos."
+                                    );
+
+                                }
+
+
+                                else if (
+                                    diaActual === 10
+                                ) {
+
+                                    mostrarDia(
+                                        "Décimo día.",
+                                        "Esta vez no hay una pista como las anteriores...",
+                                        "Soy alguien de la clase. Ahora te toca a vos descubrir quién soy."
+                                    );
+
+                                }
+
+                            }
+
+
+
+                            /* =================================
+                               PARTE 2
+                            ================================= */
+
+                            else if (
+                                parteActual === 2
+                            ) {
+
+                                titulo.textContent =
+                                    "PARTE 2 · Día " +
+                                    diaActual +
+                                    " 🔓";
+
+
+                                if (
+                                    diaActual === 1
+                                ) {
+
+                                    mostrarDia(
+                                        "La segunda parte comienza...",
+                                        "Pensaste que el misterio había terminado, pero todavía queda algo por descubrir.",
+                                        "El final de la primera parte era solamente el comienzo."
+                                    );
+
+                                }
+
+
+                                else if (
+                                    diaActual === 2
+                                ) {
+
+                                    mostrarDia(
+                                        "Una nueva página apareció.",
+                                        "Esta vez hay información que antes no estaba.",
+                                        "La persona detrás del diario estuvo más cerca de lo que imaginabas."
+                                    );
+
+                                }
+
+
+                                else if (
+                                    diaActual === 3
+                                ) {
+
+                                    mostrarDia(
+                                        "Cada vez queda menos.",
+                                        "Las pistas empiezan a tener sentido.",
+                                        "Tal vez ya tengas una idea de quién soy."
+                                    );
+
+                                }
+
+
+                                else if (
+                                    diaActual === 4
+                                ) {
+
+                                    mostrarDia(
+                                        "Mañana llega la última página.",
+                                        "Después de tantos días, finalmente vas a conocer la verdad.",
+                                        "Preparáte. La respuesta está a solo un día."
+                                    );
+
+                                }
+
+
+                                else if (
+                                    diaActual === 5
+                                ) {
+
+                                    mostrarDia(
+                                        "Llegaste al final.",
+                                        "Después de todo este misterio, llegó el momento de decir la verdad.",
+                                        "Soy Ian. ¿Te divertiste con el juego?"
+                                    );
+
+                                }
+
+                            }
+
+                        },
+                        500
+                    );
+
+                }
+
+            }, 25);
+
+    }
+);
+
+</script>
+
+</body>
+</html>

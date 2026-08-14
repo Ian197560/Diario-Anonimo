@@ -1,0 +1,420 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #f5f1ff;
+
+    background:
+        radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.25), transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.20), transparent 30%),
+        linear-gradient(135deg, #080711, #151025, #090812);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+
+    overflow: hidden;
+}
+
+/* Luces del fondo */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.25;
+    animation: flotar 7s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+body::before {
+    background: #8b5cf6;
+    top: -120px;
+    left: -100px;
+}
+
+body::after {
+    background: #4f46e5;
+    bottom: -150px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes flotar {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(40px, 30px);
+    }
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+}
+
+.tarjeta {
+    position: relative;
+    padding: 50px 40px;
+    text-align: center;
+
+    background: rgba(20, 17, 32, 0.78);
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 28px;
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        inset 0 1px rgba(255, 255, 255, 0.08);
+
+    overflow: hidden;
+}
+
+/* Línea brillante superior */
+
+.tarjeta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #a78bfa,
+        transparent
+    );
+
+    box-shadow: 0 0 20px #8b5cf6;
+}
+
+.icono {
+    font-size: 65px;
+    margin-bottom: 15px;
+
+    filter: drop-shadow(0 0 15px rgba(167, 139, 250, 0.7));
+
+    animation: candado 3s ease-in-out infinite;
+}
+
+@keyframes candado {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(-3deg);
+    }
+}
+
+h1 {
+    margin: 0;
+    font-size: 44px;
+    letter-spacing: 1px;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #c4b5fd,
+        #ffffff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    text-shadow: 0 0 25px rgba(167, 139, 250, 0.25);
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 38px;
+    color: #c4b5fd;
+
+    text-shadow: 0 0 20px rgba(139, 92, 246, 0.45);
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #ddd8e9;
+}
+
+.subtitulo {
+    margin-top: 10px;
+    color: #a78bfa;
+    font-style: italic;
+    font-size: 19px;
+}
+
+button {
+    position: relative;
+    margin-top: 25px;
+    padding: 15px 38px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6d28d9
+    );
+
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px rgba(109, 40, 217, 0.35);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.03);
+
+    box-shadow:
+        0 12px 35px rgba(139, 92, 246, 0.55);
+
+    filter: brightness(1.1);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* Pista */
+
+.pista {
+    position: relative;
+
+    margin-top: 30px;
+    padding: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(139, 92, 246, 0.16),
+            rgba(30, 25, 50, 0.5)
+        );
+
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    border-radius: 18px;
+
+    color: #eee7ff;
+    font-size: 18px;
+    line-height: 1.8;
+
+    box-shadow:
+        inset 0 0 25px rgba(139, 92, 246, 0.05),
+        0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.pista::before {
+    content: "ARCHIVO CONFIDENCIAL";
+
+    display: block;
+    margin-bottom: 12px;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    color: #a78bfa;
+    opacity: 0.8;
+}
+
+/* Aparición del día */
+
+#dia1 {
+    animation: aparecer 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.97);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* Adaptación para celular */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .tarjeta {
+        padding: 40px 22px;
+        border-radius: 22px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    p {
+        font-size: 17px;
+    }
+
+    .icono {
+        font-size: 55px;
+    }
+}
+#cuentaRegresiva {
+    margin: 28px auto 10px;
+    padding: 18px 22px;
+
+    max-width: 380px;
+
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-radius: 18px;
+
+    color: #c4b5fd;
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    box-shadow:
+        0 0 25px rgba(139, 92, 246, 0.08),
+        inset 0 0 20px rgba(139, 92, 246, 0.04);
+
+    animation: aparecerContador 0.8s ease;
+}
+
+#diasFaltantes {
+    display: inline-block;
+
+    margin-top: 8px;
+
+    font-size: 23px;
+    letter-spacing: 0.5px;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 10px rgba(167, 139, 250, 0.8);
+
+    animation: brilloContador 2s ease-in-out infinite alternate;
+}
+
+@keyframes aparecerContador {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes brilloContador {
+    from {
+        text-shadow:
+            0 0 5px rgba(167, 139, 250, 0.4);
+    }
+
+    to {
+        text-shadow:
+            0 0 18px rgba(167, 139, 250, 0.9);
+    }
+}
+/* PISTA SECRETA */
+
+.pista {
+    margin-top: 25px;
+    padding: 20px;
+
+    border: 1px solid rgba(167, 139, 250, 0.45);
+    border-radius: 15px;
+
+    background: rgba(139, 92, 246, 0.08);
+
+    box-shadow:
+        0 0 10px rgba(139, 92, 246, 0.15),
+        inset 0 0 15px rgba(139, 92, 246, 0.05);
+
+    color: #e9d5ff;
+
+    font-weight: bold;
+    line-height: 1.7;
+
+    animation:
+        aparecerPista 0.8s ease,
+        brilloPista 2.5s ease-in-out infinite alternate;
+}
+
+
+/* Entrada de la pista */
+
+@keyframes aparecerPista {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* Brillo misterioso */
+
+@keyframes brilloPista {
+
+    from {
+        box-shadow:
+            0 0 8px rgba(139, 92, 246, 0.15),
+            inset 0 0 10px rgba(139, 92, 246, 0.03);
+    }
+
+    to {
+        box-shadow:
+            0 0 25px rgba(139, 92, 246, 0.45),
+            inset 0 0 20px rgba(139, 92, 246, 0.08);
+    }
+
+}
